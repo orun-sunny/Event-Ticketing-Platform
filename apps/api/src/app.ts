@@ -1,4 +1,5 @@
 import { pool } from "./config/database.js";
+import reservationRoutes from "./modules/reservations/reservation.routes.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -27,6 +28,8 @@ app.get("/health", (_req, res) => {
   });
 });
 
+app.use("/api/reservations", reservationRoutes);
+
 // Database health check
 app.get("/health/db", async (_req, res) => {
   try {
@@ -46,5 +49,6 @@ app.get("/health/db", async (_req, res) => {
     });
   }
 });
+
 
 export default app;
